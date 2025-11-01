@@ -1,12 +1,26 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [RouterOutlet, RouterLink],
+  template: `
+    <h1>Angular Crud Applications</h1>
+    <nav>
+      <a routerLink="/">Home</a> |
+      <a routerLink="/add">Add User</a>
+    </nav>
+    <router-outlet></router-outlet>
+  `,
+  styles: [
+    `
+      nav a {
+        margin-right: 10px;
+        text-decoration: none;
+        color: blue;
+      }
+    `,
+  ],
 })
-export class App {
-  protected readonly title = signal('angular-crud');
-}
+export class AppComponent {}
